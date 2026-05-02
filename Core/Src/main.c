@@ -18,9 +18,12 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "icm42688.h"
+#include "stm32f4xx_hal.h"
+#include "stm32f4xx_hal_def.h"
 #include "stm32f4xx_hal_gpio.h"
 #include "usb_device.h"
-#include "icm42688.h"
+
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -96,6 +99,12 @@ int main(void) {
   /* USER CODE BEGIN 2 */
 
   HAL_GPIO_WritePin(USR_LED_GPIO_Port, USR_LED_Pin, GPIO_PIN_RESET);
+  if (ICM_Init() != HAL_OK) {
+    for (uint8_t i = 0; i < 3; i++) {
+      HAL_GPIO_TogglePin(USR_LED_GPIO_Port, USR_LED_Pin);
+      HAL_Delay(1000);      
+    }
+  }
 
   /* USER CODE END 2 */
 
@@ -105,11 +114,13 @@ int main(void) {
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    HAL_GPIO_TogglePin(USR_LED_GPIO_Port, USR_LED_Pin);
-    ICM_CS_LOW();
-    HAL_Delay(500);
-    ICM_CS_HIGH();
-    HAL_Delay(500);
+    if (ICM_ReadReg(ICM_WHO_AM_I) == ICM_WHOAMI_VAL) {
+      HAL_GPIO_TogglePin(USR_LED_GPIO_Port, USR_LED_Pin);
+      HAL_Delay(100);
+    } else {
+      HAL_GPIO_TogglePin(USR_LED_GPIO_Port, USR_LED_Pin);
+      HAL_Delay(1000);
+    }
   }
   /* USER CODE END 3 */
 }
