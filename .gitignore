@@ -1,0 +1,73 @@
+# Build output
+build/
+build-*/
+out/
+bin/
+obj/
+
+# CMake
+compile_commands.json
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+cmake-build-*/
+*.cmake.tmp
+
+# Compiled / linked artifacts
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.elf
+*.bin
+*.hex
+*.srec
+*.map
+*.list
+*.lst
+*.su
+*.d
+
+# Debug
+*.gdb_history
+.gdb_history
+
+# Clangd / IntelliSense cache
+.cache/
+.ccls-cache/
+
+# STM32CubeMX
+mx.scratch
+*.bak
+Debug/
+Release/
+
+# IDE — VS Code (workspace-local config)
+.vscode/
+*.code-workspace
+
+# IDE — STM32CubeIDE / Eclipse
+.settings/
+.cproject
+.project
+.launch
+
+# IDE — JetBrains
+.idea/
+
+# Claude Code
+.claude/
+
+# Antigravity local tooling
+antigravity-awesome-skills/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor swap / temp files
+*.swp
+*.swo
+*~
