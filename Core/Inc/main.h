@@ -49,6 +49,8 @@ extern "C" {
 
 /* USER CODE END EM */
 
+void HAL_TIM_MspPostInit(TIM_HandleTypeDef *htim);
+
 /* Exported functions prototypes ---------------------------------------------*/
 void Error_Handler(void);
 
@@ -59,11 +61,17 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define USR_LED_Pin GPIO_PIN_13
 #define USR_LED_GPIO_Port GPIOC
-#define IMU_INT_Pin GPIO_PIN_0
-#define IMU_INT_GPIO_Port GPIOA
-#define IMU_INT_EXTI_IRQn EXTI0_IRQn
+#define RGB_TIM2_RED_CH_Pin GPIO_PIN_0
+#define RGB_TIM2_RED_CH_GPIO_Port GPIOA
+#define RGB_TIM2_GREEN_CH_Pin GPIO_PIN_1
+#define RGB_TIM2_GREEN_CH_GPIO_Port GPIOA
+#define RGB_TIM2_BLUE_CH_Pin GPIO_PIN_2
+#define RGB_TIM2_BLUE_CH_GPIO_Port GPIOA
 #define IMU_CS_Pin GPIO_PIN_4
 #define IMU_CS_GPIO_Port GPIOA
+#define IMU_INT_Pin GPIO_PIN_0
+#define IMU_INT_GPIO_Port GPIOB
+#define IMU_INT_EXTI_IRQn EXTI0_IRQn
 
 /* USER CODE BEGIN Private defines */
 

@@ -48,7 +48,8 @@ Release/
 *.code-workspace
 
 # IDE — STM32CubeIDE / Eclipse
-.settings/
+.settings/*
+!.settings/ide.store.json
 .cproject
 .project
 .launch

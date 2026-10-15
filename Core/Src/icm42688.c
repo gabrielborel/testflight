@@ -1,4 +1,5 @@
 #include "stm32f4xx_hal.h"
+#include "stm32f4xx_hal_def.h"
 #include <icm42688.h>
 
 extern SPI_HandleTypeDef hspi1;
@@ -24,36 +25,41 @@ uint8_t ICM_ReadReg(uint8_t reg) {
   uint8_t rxData = 0;
 
   ICM_CS_LOW();
-  HAL_SPI_Transmit(&hspi1, &txData, 1, ICM_SPI_TIMEOUT);
+  HAL_StatusTypeDef transmitErr =
+      HAL_SPI_Transmit(&hspi1, &txData, 1, ICM_SPI_TIMEOUT);
+  if (transmitErr == HAL_ERROR) {
+    return HAL_ERROR;
+  }
   HAL_SPI_Receive(&hspi1, &rxData, 1, ICM_SPI_TIMEOUT);
   ICM_CS_HIGH();
 
   return rxData;
 }
 
-// ICM42688 initialization, soft reset, sanity check, gyro and accel configuration
-// returns: HAL_OK or HAL_ERROR if any error occurs
+// ICM42688 initialization, soft reset, sanity check, gyro and accel
+// configuration returns: HAL_OK or HAL_ERROR if any error occurs
 HAL_StatusTypeDef ICM_Init() {
-	// reset routine
+  // reset routine
   ICM_WriteReg(ICM_DEVICE_CONFIG, ICM_SOFT_RESET_CONFIG_CMD);
   HAL_Delay(2);
 
-	// sanity check
-  if (ICM_ReadReg(ICM_WHO_AM_I) != ICM_WHOAMI_VAL) {
+  // sanity check
+  volatile uint8_t whoami = ICM_ReadReg(ICM_WHO_AM_I);
+  if (whoami != ICM_WHOAMI_VAL || whoami == HAL_ERROR) {
     return HAL_ERROR;
   }
 
-	// gyro configuration
-	ICM_WriteReg(ICM_GYRO_CONFIG0, 	ICM_GYRO_CONFI_CMD);
-	
-	// accel configuration
-	ICM_WriteReg(ICM_PWR_MGMT0, 		ICM_ACCEL_CONFIG_CMD);
+  // gyro configuration
+  ICM_WriteReg(ICM_GYRO_CONFIG0, ICM_GYRO_CONFI_CMD);
 
-	// gyro and accel startup on low noise mode
-	ICM_WriteReg(ICM_PWR_MGMT0, 		ICM_GYRO_ACCEL_POWER_ON_CMD);
+  // accel configuration
+  ICM_WriteReg(ICM_GYRO_CONFIG0, ICM_ACCEL_CONFIG_CMD);
 
-	// gyro warmup delay
-	HAL_Delay(45);
+  // gyro and accel startup on low noise mode
+  ICM_WriteReg(ICM_PWR_MGMT0, ICM_GYRO_ACCEL_POWER_ON_CMD);
+
+  // gyro warmup delay
+  HAL_Delay(45);
 
   return HAL_OK;
 }
